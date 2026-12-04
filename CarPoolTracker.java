@@ -3,11 +3,19 @@ import javax.swing.JOptionPane;
 public class CarPoolTracker {
     public static void main(String[] args) {
 
-        String input = JOptionPane.showInputDialog("Number of rides:");
-        int numRides = Integer.parseInt(input);
+        int numRides;
+
+        try {
+            String input = JOptionPane.showInputDialog("Number of rides:");
+            numRides = Integer.parseInt(input);
+        }
+        catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(null, "Invalid. Please enter a whole number.");
+            return;
+        }
 
         if (numRides <= 0) {
-            JOptionPane.showMessageDialog(null, "Please enter at least one ride.");
+            JOptionPane.showMessageDialog(null, "Invalid. Please enter at least one ride.");
             return;
         }
 
@@ -23,13 +31,27 @@ public class CarPoolTracker {
             driverNames[i] = JOptionPane.showInputDialog("Driver Name:");
             routeChoices[i] = JOptionPane.showInputDialog("Route:");
 
+        try {
             rideCapacities[i] = Integer.parseInt(
                 JOptionPane.showInputDialog("Ride Capacity:")
             );
-
+        }
+        catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(null,
+            "Invalid. Please enter a whole number.");
+            return;
+        }
+            
+        try {
             carbonSaved[i] = Integer.parseInt(
                 JOptionPane.showInputDialog("Estimated Carbon Saved (kg):")
             );
+        }
+        catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(null,
+            "Invalid. Please enter a whole number.");
+            return;
+        }
 
             currentPassengers[i] = 0;
             userJoined[i] = false;
@@ -117,9 +139,17 @@ public class CarPoolTracker {
 
         availableRides(drivers, routes, capacities, passengers, co2Saved);
 
-        int rideIndex = Integer.parseInt(
+        int rideIndex;
+        
+        try {
+            rideIndex = Integer.parseInt(
             JOptionPane.showInputDialog("Enter the ride number of your choice:")
         ) - 1;
+        }
+        catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(null, "Invalid. Please enter a whole number.");
+            return;
+        }
 
         if (rideIndex < 0 || rideIndex >= drivers.length) {
             JOptionPane.showMessageDialog(null, "Invalid Selection.");
